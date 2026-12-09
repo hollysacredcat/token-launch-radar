@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <p class="kicker">Token Radar · radar-2</p>
+  <h1>Protocols that record no token, ranked by what a token would be worth</h1>
+  <p class="lede" id="lede">Loading the board…</p>
+</header>
+
+<section class="method" aria-label="How the value is computed">
+  <h2>How the value is computed</h2>
+  <p><strong>Implied value = TVL × category multiple × growth factor × age factor.</strong></p>
+  <ul>
+    <li><strong>Category multiple.</strong> For each category, the median market-cap-to-TVL ratio of the tokenized protocols in that same category, read from the snapshot. A category with fewer than three tokenized peers uses the global median instead. The multiple is capped at 3×.</li>
+    <li><strong>Growth factor.</strong> 1 + 0.5 × the protocol's seven-day TVL change, with the change read only between −50% and +100%. A protocol with no reported change counts as flat.</li>
+    <li><strong>Age factor.</strong> 1 + 0.05 per year since DefiLlama began tracking the protocol, up to five years. A protocol with no listing date counts as new.</li>
+  </ul>
+  <p>The board ranks only protocols that pass the same screen the snapshot's watchlist uses: they record no token, and they are not a wrapped, staked or bridged product, a versioned pool, or an exchange. WBTC and Binance staked ETH record no token of their own, but they are Bitcoin and ETH in another wrapper, so they are not launches waiting to happen and the board leaves them out.</p>
+  <p>Two honest limits. First, the board says a protocol <em>records</em> no token, never that it has none: DefiLlama's record is not proof, and a protocol on this board may still have a token its record does not carry. Second, the implied value is this entry's own claim about what a token would be worth if the protocol's record stayed as it is. It does not predict whether or when a token is issued.</p>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="all">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="all">All chains</option></select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <p class="count" id="count"></p>
+</section>
+
+<main>
+  <div class="tablewrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">#</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th>Chains</th>
+          <th data-sort="tvl_usd">TVL</th>
+          <th data-sort="change_7d">7d</th>
+          <th data-sort="age_days">Age</th>
+          <th data-sort="multiple">Multiple</th>
+          <th data-sort="implied_value_usd">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="hint">Click a column heading to sort. Click a row to open its detail view and farm plan.</p>
+  <section id="detail" class="detail" hidden></section>
+</main>
+
+<section class="comps" aria-label="Comparables">
+  <h2>Where the multiples come from</h2>
+  <p>Each multiple below is the median market-cap-to-TVL ratio of the tokenized protocols in that category. Categories with fewer than three tokenized peers use the global median instead, shown at the foot of the table.</p>
+  <div class="tablewrap">
+    <table id="compstable">
+      <thead><tr><th>Category</th><th>Tokenized peers</th><th>Median mcap / TVL</th><th>Multiple used</th></tr></thead>
+      <tbody id="comps"></tbody>
+    </table>
+  </div>
+  <p class="count" id="compnote"></p>
+</section>
+
+<section class="live" aria-label="Protocols whose token already trades">
+  <h2>Already trading — kept off the board</h2>
+  <p>The board ranks only protocols that record no token. The protocols below already have a token that trades, so the market has priced them already; they appear here only as the comparables the multiples are read from.</p>
+  <div class="tablewrap">
+    <table id="livetable">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>Mcap / TVL</th></tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Data: DefiLlama protocols snapshot, fetched 2026-11-14. Implied values are the entry's own model, not a market price and not a prediction of a launch. Farm plans farm the protocol as it is today and promise no token.</p>
+</footer>
+
+<noscript><p class="noscript">This dashboard needs JavaScript: the board is rendered from the data file beside it.</p></noscript>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
